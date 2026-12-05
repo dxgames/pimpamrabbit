@@ -148,7 +148,7 @@
         /* --- COMBO Y PUNTOS FLOTANTES (v1.1.0) --- */
         #combo-display {
             position: absolute; top: 26%; left: 0; width: 100%; text-align: center;
-            font-size: 44px; font-weight: 900; color: #ffeb3b;
+            font-size: 36px; font-weight: 900; color: #ffeb3b;
             text-shadow: 0 3px 10px rgba(0,0,0,0.7); opacity: 0; pointer-events: none; z-index: 12;
         }
         #combo-display.pop { animation: comboPop 0.5s ease; }
@@ -163,7 +163,7 @@
         .float-points.reindeer { color: #ff5252; font-size: 36px; }
         #reindeer-banner {
             position: absolute; top: 34%; left: 0; width: 100%; text-align: center;
-            font-size: 26px; font-weight: 900; color: #ff5252;
+            font-size: 15px; font-weight: 900; color: #ff5252;
             text-shadow: 0 3px 10px rgba(0,0,0,0.7); opacity: 0; pointer-events: none; z-index: 12;
             transition: opacity 0.3s;
         }
@@ -208,12 +208,17 @@
         <h2 data-i18n="about">Acerca de</h2>
         <div class="about-text" style="margin-bottom: 15px;">
             <span data-i18n="createdBy">Creado por <strong>DX GAMES</strong></span><br>
-            <span data-i18n="version">Versión: v1.2.0</span><br><br>
+            <span data-i18n="version">Versión: v1.2.1</span><br><br>
             <span data-i18n="thanks">¡GRACIAS POR JUGAR!</span>
 
             <!-- CAJA DE REGISTRO DE CAMBIOS -->
             <div class="changelog">
                 <h3 data-i18n="changelog">REGISTRO DE CAMBIOS</h3>
+
+                <div class="version-title">v1.2.1</div>
+                <ul>
+                    <li data-i18n="c121a">Se redujo el tamaño del texto de combo y del anuncio de Magia de Reno; el anuncio ahora dura 2 segundos.</li>
+                </ul>
 
                 <div class="version-title">v1.2.0 🎄</div>
                 <ul>
@@ -507,8 +512,9 @@
                 music: "MÚSICA", sound: "SONIDO", splashPlay: "▶ INICIAR",
                 records: "Récords", goal: "META", bestCombo: "Mejor Combo", newRecord: "¡NUEVO RÉCORD!",
                 combo: n => `¡COMBO X${n}!`,
-                createdBy: "Creado por <strong>DX GAMES</strong>", version: "Versión: v1.2.0", thanks: "¡GRACIAS POR JUGAR!",
+                createdBy: "Creado por <strong>DX GAMES</strong>", version: "Versión: v1.2.1", thanks: "¡GRACIAS POR JUGAR!",
                 changelog: "REGISTRO DE CAMBIOS",
+                c121a: "Se redujo el tamaño del texto de combo y del anuncio de Magia de Reno; el anuncio ahora dura 2 segundos.",
                 c120a: "¡Edición Navideña! Todos los conejos llevan gorro de Santa, el bosque está cubierto de nieve y el estanque congelado, con copos cayendo.",
                 c120b: "¡Nuevo conejo reno (Rodolfo)! Es café, tiene astas en lugar de orejas y su nariz roja brilla. Vale 50 puntos y activa la Magia de Reno: los conejos van más lentos por 6 segundos.",
                 c111a: "Varios errores han sido corregidos.",
@@ -527,8 +533,9 @@
                 music: "MUSIC", sound: "SOUND", splashPlay: "▶ START",
                 records: "Records", goal: "GOAL", bestCombo: "Best Combo", newRecord: "NEW RECORD!",
                 combo: n => `COMBO X${n}!`,
-                createdBy: "Created by <strong>DX GAMES</strong>", version: "Version: v1.2.0", thanks: "THANKS FOR PLAYING!",
+                createdBy: "Created by <strong>DX GAMES</strong>", version: "Version: v1.2.1", thanks: "THANKS FOR PLAYING!",
                 changelog: "CHANGELOG",
+                c121a: "The combo and Reindeer Magic announcement text were made smaller; the announcement now lasts 2 seconds.",
                 c120a: "Christmas Edition! All rabbits wear Santa hats, the forest is covered in snow and the pond is frozen, with snowflakes falling.",
                 c120b: "New reindeer rabbit (Rudolph)! Brown, with antlers instead of ears and a glowing red nose. Worth 50 points and triggers Reindeer Magic: rabbits move slower for 6 seconds.",
                 c111a: "Several bugs have been fixed.",
@@ -1044,8 +1051,13 @@
 
         // --- Magia de Reno (Navidad): 6 s con los conejos a mitad de velocidad ---
         let reindeerMagicUntil = 0;
+        let reindeerBannerVisible = false;
+        let reindeerBannerTimeout = null;
         function triggerReindeerMagic() {
             reindeerMagicUntil = gameTime + CONFIG.reindeerMagicSeconds;
+            reindeerBannerVisible = true;
+            clearTimeout(reindeerBannerTimeout);
+            reindeerBannerTimeout = setTimeout(() => { reindeerBannerVisible = false; }, 2000);
         }
         function playReindeerSound() {
             if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1202,7 +1214,7 @@
             // Magia de Reno: conejos a mitad de velocidad + aviso en pantalla
             const slowMoActive = CHRISTMAS_MODE && gameTime < reindeerMagicUntil;
             const slowFactor = slowMoActive ? CONFIG.reindeerSlow : 1;
-            reindeerBanner.style.opacity = (slowMoActive && isPlaying) ? 1 : 0;
+            reindeerBanner.style.opacity = (reindeerBannerVisible && isPlaying) ? 1 : 0;
 
             for (let i = rabbits.length - 1; i >= 0; i--) {
                 const r = rabbits[i];
