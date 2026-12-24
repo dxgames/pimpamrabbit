@@ -208,18 +208,22 @@
         <h2 data-i18n="about">Acerca de</h2>
         <div class="about-text" style="margin-bottom: 15px;">
             <span data-i18n="createdBy">Creado por <strong>DX GAMES</strong></span><br>
-            <span data-i18n="version">Versión: v1.2.2</span><br><br>
+            <span data-i18n="version">Versión: v1.2.3</span><br><br>
             <span data-i18n="thanks">¡GRACIAS POR JUGAR!</span>
 
             <!-- CAJA DE REGISTRO DE CAMBIOS -->
             <div class="changelog">
                 <h3 data-i18n="changelog">REGISTRO DE CAMBIOS</h3>
 
+                <div class="version-title">v1.2.3 🎄</div>
+                <ul>
+                    <li data-i18n="c123a">¡Luces navideñas en los árboles que cambian de color como una serie navideña real, en oleadas por todo el bosque!</li>
+                    <li data-i18n="c123b">Nuevo arbolito de Navidad en el lago congelado: más alto y decorado, con esferas, guirnalda, luces de colores, regalos en la base y una estrella brillante en la copa.</li>
+                    <li data-i18n="c123c">¡Cascabeles navideños de ambiente! Suenan suavecito junto a la música, en bucle sin cortes.</li>
+                </ul>
                 <div class="version-title">v1.2.2 🎄</div>
                 <ul>
-                    <li data-i18n="c122a">¡Luces navideñas en los árboles que cambian de color como una serie navideña real, en oleadas por todo el bosque!</li>
-                    <li data-i18n="c122b">Nuevo arbolito de Navidad en el lago congelado: más alto y decorado, con esferas, guirnalda, luces de colores, regalos en la base y una estrella brillante en la copa.</li>
-                    <li data-i18n="c122c">¡Cascabeles navideños de ambiente! Suenan suavecito junto a la música, en bucle sin cortes.</li>
+                    <li data-i18n="c122a">¡Luces navideñas en los árboles! El bosque ahora parpadea con foquitos de colores.</li>
                 </ul>
                 <div class="version-title">v1.2.1</div>
                 <ul>
@@ -403,11 +407,11 @@
 
         // --- Bosque y Decoración (árboles instanciados: 4 draw calls en vez de cientos) ---
         const treeData = [];
-        // Luces navideñas de los árboles (v1.2.2): un solo THREE.Points para
+        // Luces navideñas de los árboles (v1.2.3): un solo THREE.Points para
         // todos los foquitos = 1 draw call extra, sin luces reales (PointLight)
         // para no castigar el rendimiento en móvil.
         let treeLights = null; let treeLightData = null; let treeLightTimer = 0;
-        // Serie navideña real (v1.2.2): paleta compartida; cada foquito recorre
+        // Serie navideña real (v1.2.3): paleta compartida; cada foquito recorre
         // los colores en oleada según su lugar en la serie, como las de verdad.
         const SERIES_PALETTE = [0xff3b30, 0xff9500, 0xffcc00, 0x34c759, 0x0a84ff, 0xbf5af2, 0xff6482]
             .map(c => new THREE.Color(c));
@@ -494,7 +498,7 @@
             scene.add(treeLights);
         }
 
-        // Serie navideña real (v1.2.2): cada foquito cambia de color recorriendo
+        // Serie navideña real (v1.2.3): cada foquito cambia de color recorriendo
         // la paleta, desfasado por su lugar en la serie, así el color viaja en
         // oleadas por los árboles. Transición suave entre colores + brillo vivo.
         // Se actualiza ~10 veces por segundo, no cada frame.
@@ -537,7 +541,7 @@
             }
         }
 
-        // --- Arbolito de Navidad en el lago congelado (v1.2.2) ---
+        // --- Arbolito de Navidad en el lago congelado (v1.2.3) ---
         // Más alto y detallado que los del bosque: pisos de ramas, nieve,
         // guirnalda dorada en espiral, esferas de colores, serie de luces que
         // cambia de color, regalos en la base y estrella brillante en la copa.
@@ -785,11 +789,12 @@
                 music: "MÚSICA", sound: "SONIDO", splashPlay: "▶ INICIAR",
                 records: "Récords", goal: "META", bestCombo: "Mejor Combo", newRecord: "¡NUEVO RÉCORD!",
                 combo: n => `¡COMBO X${n}!`,
-                createdBy: "Creado por <strong>DX GAMES</strong>", version: "Versión: v1.2.2", thanks: "¡GRACIAS POR JUGAR!",
+                createdBy: "Creado por <strong>DX GAMES</strong>", version: "Versión: v1.2.3", thanks: "¡GRACIAS POR JUGAR!",
                 changelog: "REGISTRO DE CAMBIOS",
-                c122a: "¡Luces navideñas en los árboles que cambian de color como una serie navideña real, en oleadas por todo el bosque!",
-                c122b: "Nuevo arbolito de Navidad en el lago congelado: más alto y decorado, con esferas, guirnalda, luces de colores, regalos en la base y una estrella brillante en la copa.",
-                c122c: "¡Cascabeles navideños de ambiente! Suenan suavecito junto a la música, en bucle sin cortes.",
+                c123a: "¡Luces navideñas en los árboles que cambian de color como una serie navideña real, en oleadas por todo el bosque!",
+                c123b: "Nuevo arbolito de Navidad en el lago congelado: más alto y decorado, con esferas, guirnalda, luces de colores, regalos en la base y una estrella brillante en la copa.",
+                c123c: "¡Cascabeles navideños de ambiente! Suenan suavecito junto a la música, en bucle sin cortes.",
+                c122a: "¡Luces navideñas en los árboles! El bosque ahora parpadea con foquitos de colores.",
                 c121a: "Se redujo el tamaño del texto de combo y del anuncio de Magia de Reno; el anuncio ahora dura 2 segundos.",
                 c120a: "¡Edición Navideña! Todos los conejos llevan gorro de Santa, el bosque está cubierto de nieve y el estanque congelado, con copos cayendo.",
                 c120b: "¡Nuevo conejo reno (Rodolfo)! Es café, tiene astas en lugar de orejas y su nariz roja brilla. Vale 50 puntos y activa la Magia de Reno: los conejos van más lentos por 6 segundos.",
@@ -809,11 +814,12 @@
                 music: "MUSIC", sound: "SOUND", splashPlay: "▶ START",
                 records: "Records", goal: "GOAL", bestCombo: "Best Combo", newRecord: "NEW RECORD!",
                 combo: n => `COMBO X${n}!`,
-                createdBy: "Created by <strong>DX GAMES</strong>", version: "Version: v1.2.2", thanks: "THANKS FOR PLAYING!",
+                createdBy: "Created by <strong>DX GAMES</strong>", version: "Version: v1.2.3", thanks: "THANKS FOR PLAYING!",
                 changelog: "CHANGELOG",
-                c122a: "Christmas lights on the trees that change color like a real Christmas light string, in waves across the whole forest!",
-                c122b: "New Christmas tree on the frozen lake: taller and decorated, with ornaments, garland, colorful lights, gifts at the base and a shining star on top.",
-                c122c: "Christmas sleigh bells ambience! They ring softly along with the music, looping seamlessly.",
+                c123a: "Christmas lights on the trees that change color like a real Christmas light string, in waves across the whole forest!",
+                c123b: "New Christmas tree on the frozen lake: taller and decorated, with ornaments, garland, colorful lights, gifts at the base and a shining star on top.",
+                c123c: "Christmas sleigh bells ambience! They ring softly along with the music, looping seamlessly.",
+                c122a: "Christmas lights on the trees! The forest now twinkles with colorful little bulbs.",
                 c121a: "The combo and Reindeer Magic announcement text were made smaller; the announcement now lasts 2 seconds.",
                 c120a: "Christmas Edition! All rabbits wear Santa hats, the forest is covered in snow and the pond is frozen, with snowflakes falling.",
                 c120b: "New reindeer rabbit (Rudolph)! Brown, with antlers instead of ears and a glowing red nose. Worth 50 points and triggers Reindeer Magic: rabbits move slower for 6 seconds.",
@@ -1252,7 +1258,7 @@
         menuMusic.loop = true; gameMusic.loop = true;
         menuMusic.preload = 'auto'; gameMusic.preload = 'auto';
         menuMusic.volume = 0.35; gameMusic.volume = 0.25;
-        // Cascabeles navideños de ambiente (v1.2.2): bucle sin corte editado
+        // Cascabeles navideños de ambiente (v1.2.3): bucle sin corte editado
         // con crossfade, en OGG para que el loop no tenga hueco. Volumen bajo
         // a propósito: acompaña a la música sin taparla ni aturdir.
         const bellsAmbient = new Audio('audio/ambient/cascabeles-navidenos-loop.ogg');
