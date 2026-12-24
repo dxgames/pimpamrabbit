@@ -208,13 +208,17 @@
         <h2 data-i18n="about">Acerca de</h2>
         <div class="about-text" style="margin-bottom: 15px;">
             <span data-i18n="createdBy">Creado por <strong>DX GAMES</strong></span><br>
-            <span data-i18n="version">Versión: v1.2.3</span><br><br>
+            <span data-i18n="version">Versión: v1.2.4</span><br><br>
             <span data-i18n="thanks">¡GRACIAS POR JUGAR!</span>
 
             <!-- CAJA DE REGISTRO DE CAMBIOS -->
             <div class="changelog">
                 <h3 data-i18n="changelog">REGISTRO DE CAMBIOS</h3>
 
+                <div class="version-title">v1.2.4 🎄</div>
+                <ul>
+                    <li data-i18n="c124a">¡Cascabeles navideños de ambiente! Suenan suavecito junto a la música, en bucle sin cortes.</li>
+                </ul>
                 <div class="version-title">v1.2.3 🎄</div>
                 <ul>
                     <li data-i18n="c123a">¡Las luces ahora cambian de color como una serie navideña real, en oleadas por todo el bosque!</li>
@@ -788,8 +792,9 @@
                 music: "MÚSICA", sound: "SONIDO", splashPlay: "▶ INICIAR",
                 records: "Récords", goal: "META", bestCombo: "Mejor Combo", newRecord: "¡NUEVO RÉCORD!",
                 combo: n => `¡COMBO X${n}!`,
-                createdBy: "Creado por <strong>DX GAMES</strong>", version: "Versión: v1.2.3", thanks: "¡GRACIAS POR JUGAR!",
+                createdBy: "Creado por <strong>DX GAMES</strong>", version: "Versión: v1.2.4", thanks: "¡GRACIAS POR JUGAR!",
                 changelog: "REGISTRO DE CAMBIOS",
+                c124a: "¡Cascabeles navideños de ambiente! Suenan suavecito junto a la música, en bucle sin cortes.",
                 c123a: "¡Las luces ahora cambian de color como una serie navideña real, en oleadas por todo el bosque!",
                 c123b: "Nuevo arbolito de Navidad en el lago congelado: más alto y decorado, con esferas, guirnalda, luces de colores y una estrella brillante en la copa.",
                 c122a: "¡Luces navideñas en los árboles! El bosque ahora parpadea con foquitos de colores.",
@@ -812,8 +817,9 @@
                 music: "MUSIC", sound: "SOUND", splashPlay: "▶ START",
                 records: "Records", goal: "GOAL", bestCombo: "Best Combo", newRecord: "NEW RECORD!",
                 combo: n => `COMBO X${n}!`,
-                createdBy: "Created by <strong>DX GAMES</strong>", version: "Version: v1.2.3", thanks: "THANKS FOR PLAYING!",
+                createdBy: "Created by <strong>DX GAMES</strong>", version: "Version: v1.2.4", thanks: "THANKS FOR PLAYING!",
                 changelog: "CHANGELOG",
+                c124a: "Christmas sleigh bells ambience! They ring softly along with the music, looping seamlessly.",
                 c123a: "The lights now change color like a real Christmas light string, in waves across the whole forest!",
                 c123b: "New Christmas tree on the frozen lake: taller and decorated, with ornaments, garland, colorful lights and a shining star on top.",
                 c122a: "Christmas lights on the trees! The forest now twinkles with colorful little bulbs.",
@@ -1225,6 +1231,7 @@
             master.gain.value = soundOn ? 1 : 0;
             menuMusic.muted = !musicOn;
             gameMusic.muted = !musicOn;
+            if (typeof bellsAmbient !== 'undefined') bellsAmbient.muted = !musicOn;
             updateAudioButtons();
         }
         function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
@@ -1254,6 +1261,13 @@
         menuMusic.loop = true; gameMusic.loop = true;
         menuMusic.preload = 'auto'; gameMusic.preload = 'auto';
         menuMusic.volume = 0.35; gameMusic.volume = 0.25;
+        // Cascabeles navideños de ambiente (v1.2.4): bucle sin corte editado
+        // con crossfade, en OGG para que el loop no tenga hueco. Volumen bajo
+        // a propósito: acompaña a la música sin taparla ni aturdir.
+        const bellsAmbient = new Audio('audio/ambient/cascabeles-navidenos-loop.ogg');
+        bellsAmbient.loop = true;
+        bellsAmbient.preload = 'auto';
+        bellsAmbient.volume = 0.22;
         function tryPlay(audioEl) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
             try {
@@ -1270,17 +1284,25 @@
                 });
             } catch (e) {}
         }
+        function playBells() {
+            // Parte del parche navideño: sin CHRISTMAS_MODE no hay cascabeles.
+            if (!CHRISTMAS_MODE) { if (!bellsAmbient.paused) bellsAmbient.pause(); return; }
+            if (musicOn && bellsAmbient.paused) tryPlay(bellsAmbient);
+        }
         function playMenuMusic(restart = true) {
             if (!gameMusic.paused) gameMusic.pause();
             if (menuMusic.paused) { if (restart) menuMusic.currentTime = 0; tryPlay(menuMusic); }
+            playBells();
         }
         function playGameMusic() {
             if (!menuMusic.paused) menuMusic.pause();
             if (gameMusic.paused) tryPlay(gameMusic);
+            playBells();
         }
         function pauseMusic() {
             if (!menuMusic.paused) menuMusic.pause();
             if (!gameMusic.paused) gameMusic.pause();
+            if (!bellsAmbient.paused) bellsAmbient.pause();
         }
         // Primer toque/tecla: desbloquea el audio y deja sonar la música del menú.
         // Se reintenta en cada toque hasta que suene, por si el primero fue JUGAR.
